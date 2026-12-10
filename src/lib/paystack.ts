@@ -1,4 +1,5 @@
 // Paystack payment utilities for Norex Global Limited
+import crypto from 'crypto'
 
 const PAYSTACK_SECRET = process.env.PAYSTACK_SECRET_KEY || ''
 const PAYSTACK_BASE = 'https://api.paystack.co'
@@ -60,7 +61,6 @@ export async function verifyPaystackTransaction(reference: string) {
 }
 
 export function verifyPaystackWebhook(payload: string, signature: string): boolean {
-  const crypto = require('crypto')
   const hash = crypto
     .createHmac('sha512', process.env.PAYSTACK_WEBHOOK_SECRET || '')
     .update(payload)

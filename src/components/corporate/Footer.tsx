@@ -1,3 +1,4 @@
+'use client'
 import Link from 'next/link'
 import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Twitter } from 'lucide-react'
 import { CONTACT_INFO, DIVISIONS, NAV_ITEMS } from '@/data/site-data'
