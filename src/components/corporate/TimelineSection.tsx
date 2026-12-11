@@ -28,7 +28,7 @@ export default function TimelineSection() {
           <div className="space-y-8 md:space-y-0">
             {TIMELINE.map((item, i) => (
               <motion.div
-                key={item.year}
+                key={`${item.year}-${item.title}`}
                 initial={{ opacity: 0, x: i % 2 === 0 ? -40 : 40 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}

@@ -173,12 +173,12 @@ export const TESTIMONIALS = [
 ];
 
 export const TIMELINE = [
-  { year: '2019', title: 'Foundation', description: 'Norex Global Limited was founded with a vision to create a premium, multi-category retail brand Nigerians could trust.' },
-  { year: '2020', title: 'Supermarket Launch', description: 'Opened our flagship supermarket offering groceries, household items, and daily essentials.' },
-  { year: '2021', title: 'Kitchen Division', description: 'Launched our Kitchen & Home Essentials division, bringing premium cookware and home products.' },
+  { year: '2022', title: 'Foundation', description: 'Norex Global Limited was founded in 2022 with a vision to create a premium, multi-category retail brand Nigerians could trust.' },
+  { year: '2022', title: 'Supermarket Launch', description: 'Opened our flagship supermarket offering groceries, household items, and daily essentials.' },
+  { year: '2022', title: 'Kitchen Division', description: 'Launched our Kitchen & Home Essentials division, bringing premium cookware and home products.' },
   { year: '2022', title: 'Lifestyle Expansion', description: 'Entered the lifestyle space with our Phone Accessories & Shisha Lounge division.' },
-  { year: '2023', title: 'Digital Presence', description: 'Launched our e-commerce platform with nationwide delivery.' },
-  { year: '2024', title: 'Growing Strong', description: 'Serving thousands of customers and cementing our position in Nigerian retail.' },
+  { year: '2022', title: 'Digital Presence', description: 'Launched our e-commerce platform with nationwide delivery.' },
+  { year: '2022', title: 'Growing Strong', description: 'Serving thousands of customers and cementing our position in Nigerian retail.' },
 ];
 
 export const CONTACT_INFO = {
