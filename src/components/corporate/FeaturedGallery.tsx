@@ -8,10 +8,9 @@ import { GALLERY_IMAGES, GALLERY_CATEGORIES } from '@/data/site-data'
 
 export default function FeaturedGallery() {
   const [filter, setFilter] = useState('all')
-  const [lightbox, setLightbox] = useState<string | null>(null)
+  const [lightbox, setLightbox] = useState<{ src: string; alt: string; width: number; height: number } | null>(null)
 
-  const featured = GALLERY_IMAGES.slice(0, 8)
-  const filtered = filter === 'all' ? featured : featured.filter((img) => img.category === filter)
+  const filtered = filter === 'all' ? GALLERY_IMAGES : GALLERY_IMAGES.filter((img) => img.category === filter)
 
   return (
     <section className="section-padding bg-white" aria-labelledby="gallery-heading">
@@ -40,20 +39,27 @@ export default function FeaturedGallery() {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {filtered.map((img, i) => (
-            <motion.div key={img.id} layout
-              initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: i * 0.05 }}
-              className={`group relative overflow-hidden rounded-2xl cursor-pointer ${i % 7 === 0 || i % 7 === 3 ? 'md:col-span-2' : ''}`}
-              style={{ aspectRatio: i % 7 === 0 || i % 7 === 3 ? '2/1' : '1/1' }}
-              onClick={() => setLightbox(img.src)}>
-              <Image src={img.src} alt={img.alt} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center">
-                <ZoomIn className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 scale-50 group-hover:scale-100" size={28} />
-              </div>
-            </motion.div>
-          ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {filtered.map((img, i) => {
+            const isLandscape = img.width > img.height
+            const isWide = filter === 'all' && isLandscape && (i === 0 || i === 3 || i === 7)
+            return (
+              <motion.div key={img.id} layout
+                initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: i * 0.05 }}
+                className={`group relative overflow-hidden rounded-2xl cursor-pointer ${
+                  isWide ? 'sm:col-span-2 aspect-[16/9] lg:aspect-[2/1]' : isLandscape ? 'aspect-[16/10] sm:aspect-square' : 'aspect-[4/5] sm:aspect-square'
+                }`}
+                onClick={() => setLightbox({ src: img.src, alt: img.alt, width: img.width, height: img.height })}>
+                <Image src={img.src} alt={img.alt} fill
+                  sizes={isWide ? '(max-width: 640px) 100vw, (max-width: 1024px) 66vw, 50vw' : '(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 25vw'}
+                  className="object-cover object-center group-hover:scale-110 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center">
+                  <ZoomIn className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 scale-50 group-hover:scale-100" size={28} />
+                </div>
+              </motion.div>
+            )
+          })}
         </div>
 
         <div className="text-center mt-10">
@@ -65,8 +71,10 @@ export default function FeaturedGallery() {
       {lightbox && (
         <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
           onClick={() => setLightbox(null)}>
-          <div className="relative max-w-4xl max-h-[90vh] w-full">
-            <Image src={lightbox} alt="Gallery image" width={1200} height={800} className="object-contain rounded-xl max-h-[90vh] w-auto mx-auto" />
+          <div className="relative max-w-4xl max-h-[90vh] w-full" onClick={(e) => e.stopPropagation()}>
+            <Image src={lightbox.src} alt={lightbox.alt} width={lightbox.width} height={lightbox.height} sizes="90vw"
+              className="object-contain rounded-xl max-h-[85vh] w-auto h-auto mx-auto" />
+            <p className="text-center text-white/70 text-sm mt-3">{lightbox.alt}</p>
           </div>
           <button onClick={() => setLightbox(null)}
             className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition-colors text-xl font-bold"

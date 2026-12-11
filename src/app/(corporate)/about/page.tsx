@@ -26,8 +26,8 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="relative pt-32 pb-20 bg-brand-blue overflow-hidden">
         <div className="absolute inset-0">
-          <Image src="https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=1920&q=85"
-            alt="Norex store" fill className="object-cover opacity-20" />
+          <Image src="/images/store/norex-supermarket-interior.jpg"
+            alt="Norex store" fill sizes="100vw" className="object-cover object-center opacity-25" />
           <div className="absolute inset-0 bg-gradient-to-r from-brand-blue via-brand-blue/95 to-brand-blue/80" />
         </div>
         <div className="section-container relative z-10">

@@ -7,14 +7,14 @@ import { CONTACT_INFO } from '@/data/site-data'
 
 export default function CTA() {
   return (
-    <section className="relative overflow-hidden" aria-label="Call to action">
-      <div className="relative h-[500px] md:h-[600px]">
-        <Image src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=1920&q=85"
-          alt="Norex Global store" fill className="object-cover" />
+    <section className="relative min-h-[520px] md:min-h-[580px] flex items-center py-16 md:py-20 overflow-hidden" aria-label="Call to action">
+      <div className="absolute inset-0">
+        <Image src="/images/store/norex-supermarket-front-wide.jpg"
+          alt="Norex Global store" fill sizes="100vw" className="object-cover object-center" />
         <div className="absolute inset-0 bg-gradient-to-r from-brand-blue/95 via-brand-blue/80 to-brand-blue/50" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
       </div>
-      <div className="absolute inset-0 flex items-center">
+      <div className="relative z-10 w-full">
         <div className="section-container">
           <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }} transition={{ duration: 0.7 }} className="max-w-2xl">
@@ -38,7 +38,7 @@ export default function CTA() {
                 Contact Us
               </Link>
             </div>
-            <div className="mt-10 flex items-center gap-6">
+            <div className="mt-10 flex flex-wrap items-center gap-6">
               <div className="text-white">
                 <p className="text-sm text-white/60 mb-0.5">Opening Hours</p>
                 <p className="font-semibold text-sm">Mon–Fri: 8AM – 9PM</p>

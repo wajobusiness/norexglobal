@@ -24,8 +24,8 @@ export default function DivisionsGrid() {
             <motion.article key={d.id} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }} transition={{ delay: i * 0.15 }}
               className="group relative bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-large hover:-translate-y-3 transition-all duration-500 border border-neutral-100">
-              <div className="relative h-56 overflow-hidden">
-                <Image src={d.image} alt={d.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <Image src={d.image} alt={d.name} fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover object-center group-hover:scale-110 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
                 <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-xs font-bold text-neutral-800">Division 0{i+1}</span>
               </div>

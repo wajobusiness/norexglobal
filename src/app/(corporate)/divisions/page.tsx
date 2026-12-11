@@ -38,8 +38,8 @@ export default function DivisionsPage() {
             <div className={`grid lg:grid-cols-2 gap-12 lg:gap-20 items-center ${i % 2 !== 0 ? 'lg:grid-flow-col-dense' : ''}`}>
               {/* Image */}
               <div className={`relative ${i % 2 !== 0 ? 'lg:col-start-2' : ''}`}>
-                <div className="relative h-[460px] rounded-3xl overflow-hidden shadow-large">
-                  <Image src={division.image} alt={division.name} fill className="object-cover" />
+                <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] xl:h-[420px] xl:aspect-auto rounded-3xl overflow-hidden shadow-large">
+                  <Image src={division.image} alt={division.name} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover object-center" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                   <div className="absolute top-6 left-6">
                     <span className="px-4 py-2 rounded-full bg-white/90 backdrop-blur-sm text-xs font-black text-neutral-800 uppercase tracking-wider">

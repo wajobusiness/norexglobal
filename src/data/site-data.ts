@@ -33,7 +33,7 @@ export const DIVISIONS: Division[] = [
     tagline: 'Your Everyday Essentials, All in One Place',
     description:
       'From fresh groceries and household staples to premium beverages and personal care products, Norex Supermarket brings you a carefully curated selection of quality goods at honest prices.',
-    image: 'https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=1200&q=85',
+    image: '/images/store/norex-supermarket-front-wide.jpg',
     color: '#0B3B8F',
     accentColor: '#1a52b8',
     icon: 'ShoppingCart',
@@ -56,7 +56,7 @@ export const DIVISIONS: Division[] = [
     tagline: 'Equip Your Kitchen. Elevate Your Home.',
     description:
       'Transform your cooking and dining experience with our premium kitchen collection. From professional-grade cookware to elegant dining accessories — everything you need for a stunning home.',
-    image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1200&q=85',
+    image: '/images/store/norex-kitchen-shelves.jpg',
     color: '#F97316',
     accentColor: '#fb923c',
     icon: 'UtensilsCrossed',
@@ -79,7 +79,7 @@ export const DIVISIONS: Division[] = [
     tagline: 'Stay Connected. Live the Lifestyle.',
     description:
       'The ultimate destination for tech accessories and lifestyle indulgence. Browse premium phone accessories and cutting-edge gadgets — then explore our curated shisha collection.',
-    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1200&q=85',
+    image: '/images/store/norex-shisha-lounge-interior.jpg',
     color: '#0B3B8F',
     accentColor: '#F97316',
     icon: 'Smartphone',
@@ -196,23 +196,20 @@ export const GALLERY_CATEGORIES = [
   { label: 'Store Interior', value: 'interior' },
 ];
 export const GALLERY_IMAGES = [
-  { id: '1', src: 'https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=800&q=80', alt: 'Norex Supermarket', category: 'supermarket', width: 800, height: 600 },
-  { id: '2', src: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80', alt: 'Premium kitchen cookware', category: 'kitchen', width: 800, height: 1000 },
-  { id: '3', src: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80', alt: 'Phone accessories', category: 'lifestyle', width: 800, height: 600 },
-  { id: '4', src: 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=800&q=80', alt: 'Supermarket aisles', category: 'supermarket', width: 800, height: 600 },
-  { id: '5', src: 'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=800&q=80', alt: 'Kitchen dining setup', category: 'kitchen', width: 800, height: 1000 },
-  { id: '6', src: 'https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?w=800&q=80', alt: 'Mobile accessories', category: 'lifestyle', width: 800, height: 600 },
-  { id: '7', src: 'https://images.unsplash.com/photo-1563291074-2bf8677ac0e5?w=800&q=80', alt: 'Store interior', category: 'interior', width: 800, height: 600 },
-  { id: '8', src: 'https://images.unsplash.com/photo-1543168256-418811576931?w=800&q=80', alt: 'Grocery products', category: 'supermarket', width: 800, height: 1000 },
-  { id: '9', src: 'https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=800&q=80', alt: 'Premium cookware', category: 'kitchen', width: 800, height: 600 },
-  { id: '10', src: 'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=800&q=80', alt: 'Shisha lounge', category: 'lifestyle', width: 800, height: 1000 },
-  { id: '11', src: 'https://images.unsplash.com/photo-1620207418302-439b387441b0?w=800&q=80', alt: 'Store experience', category: 'interior', width: 800, height: 600 },
-  { id: '12', src: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800&q=80', alt: 'Fresh food', category: 'supermarket', width: 800, height: 600 },
+  { id: '1', src: '/images/store/norex-supermarket-front-wide.jpg', alt: 'Norex Supermarket storefront', category: 'supermarket', width: 1024, height: 576 },
+  { id: '2', src: '/images/store/norex-supermarket-aisles.jpg', alt: 'Norex Supermarket grocery aisles', category: 'supermarket', width: 575, height: 1024 },
+  { id: '3', src: '/images/store/norex-home-essentials-front.jpg', alt: 'Norex Home Essentials and Food Stuffs', category: 'kitchen', width: 575, height: 1024 },
+  { id: '4', src: '/images/store/norex-shisha-lounge-interior.jpg', alt: 'Phone accessories and Norex Shisha Palace interior', category: 'lifestyle', width: 1024, height: 575 },
+  { id: '5', src: '/images/store/norex-supermarket-interior.jpg', alt: 'Inside Norex Supermarket', category: 'interior', width: 1024, height: 575 },
+  { id: '6', src: '/images/store/norex-supermarket-front.jpg', alt: 'Norex Supermarket entrance and beverages', category: 'supermarket', width: 575, height: 1024 },
+  { id: '7', src: '/images/store/norex-shisha-palace-front.jpg', alt: 'Norex Shisha Palace storefront', category: 'lifestyle', width: 575, height: 1024 },
+  { id: '8', src: '/images/store/norex-kitchen-shelves.jpg', alt: 'Cookware and kitchen appliances shelves', category: 'interior', width: 1024, height: 575 },
+  { id: '9', src: '/images/store/norex-home-essentials-interior.jpg', alt: 'Household essentials, buckets and food stuffs', category: 'kitchen', width: 1024, height: 575 },
 ];
 export const HERO_SLIDES = [
-  { id: 1, image: 'https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=1920&q=85', label: 'Norex Supermarket', headline: 'One Brand.', subheadline: 'Multiple Retail Experiences.', description: 'From fresh groceries to premium lifestyle products — Norex Global brings quality retail under one roof.' },
-  { id: 2, image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1920&q=85', label: 'Kitchen & Home Essentials', headline: 'Equip Your Kitchen.', subheadline: 'Elevate Your Home.', description: 'Premium cookware, elegant tableware, and smart kitchen solutions for modern living.' },
-  { id: 3, image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1920&q=85', label: 'Phone Accessories & Shisha', headline: 'Stay Connected.', subheadline: 'Live the Lifestyle.', description: 'Cutting-edge phone accessories, smart gadgets, and premium shisha products.' },
+  { id: 1, image: '/images/store/norex-supermarket-interior.jpg', label: 'Norex Supermarket', headline: 'One Brand.', subheadline: 'Multiple Retail Experiences.', description: 'From fresh groceries to premium lifestyle products — Norex Global brings quality retail under one roof.' },
+  { id: 2, image: '/images/store/norex-kitchen-shelves.jpg', label: 'Kitchen & Home Essentials', headline: 'Equip Your Kitchen.', subheadline: 'Elevate Your Home.', description: 'Premium cookware, elegant tableware, and smart kitchen solutions for modern living.' },
+  { id: 3, image: '/images/store/norex-shisha-lounge-interior.jpg', label: 'Phone Accessories & Shisha', headline: 'Stay Connected.', subheadline: 'Live the Lifestyle.', description: 'Cutting-edge phone accessories, smart gadgets, and premium shisha products.' },
 ];
 export const NIGERIAN_STATES = ['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT - Abuja','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'];
 export const BANK_DETAILS = { bankName: 'Zenith Bank PLC', accountName: 'Norex Global Limited', accountNumber: '1234567890', sortCode: '057' };

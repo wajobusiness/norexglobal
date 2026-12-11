@@ -22,13 +22,13 @@ export default function Hero() {
   const slide = HERO_SLIDES[current]
 
   return (
-    <section className="relative h-screen min-h-[700px] max-h-[1000px] overflow-hidden" aria-label="Hero">
+    <section className="relative min-h-[580px] h-[85vh] sm:h-[90vh] lg:h-screen lg:min-h-[680px] max-h-[960px] overflow-hidden" aria-label="Hero">
       {/* Background images */}
       <AnimatePresence mode="wait">
         <motion.div key={slide.id} initial={{ opacity: 0, scale: 1.05 }} animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }} transition={{ duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="absolute inset-0">
-          <Image src={slide.image} alt={slide.label} fill className="object-cover" priority={current === 0} quality={85} />
+          <Image src={slide.image} alt={slide.label} fill sizes="100vw" className="object-cover object-center" priority={current === 0} quality={85} />
         </motion.div>
       </AnimatePresence>
 

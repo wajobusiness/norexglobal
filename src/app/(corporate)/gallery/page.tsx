@@ -7,7 +7,7 @@ import { GALLERY_IMAGES, GALLERY_CATEGORIES } from '@/data/site-data'
 
 export default function GalleryPage() {
   const [filter, setFilter] = useState('all')
-  const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null)
+  const [lightbox, setLightbox] = useState<{ src: string; alt: string; width: number; height: number } | null>(null)
 
   const filtered = filter === 'all' ? GALLERY_IMAGES : GALLERY_IMAGES.filter((img) => img.category === filter)
 
@@ -45,16 +45,17 @@ export default function GalleryPage() {
           </div>
 
           {/* Masonry grid */}
-          <motion.div layout className="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+          <motion.div layout className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
             <AnimatePresence>
               {filtered.map((img, i) => (
                 <motion.div key={img.id} layout
                   initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }} transition={{ delay: i * 0.03 }}
                   className="group relative break-inside-avoid overflow-hidden rounded-2xl cursor-pointer"
-                  style={{ aspectRatio: img.height > img.width ? '3/4' : '4/3' }}
-                  onClick={() => setLightbox({ src: img.src, alt: img.alt })}>
-                  <Image src={img.src} alt={img.alt} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                  style={{ aspectRatio: img.height > img.width ? '3/4' : '16/10' }}
+                  onClick={() => setLightbox({ src: img.src, alt: img.alt, width: img.width, height: img.height })}>
+                  <Image src={img.src} alt={img.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700" />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-300 flex items-center justify-center">
                     <ZoomIn className="text-white opacity-0 group-hover:opacity-100 transition-opacity" size={28} />
                   </div>
@@ -81,8 +82,8 @@ export default function GalleryPage() {
             <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ scale: 0.9 }}
               className="relative max-w-5xl max-h-[90vh] w-full"
               onClick={(e) => e.stopPropagation()}>
-              <Image src={lightbox.src} alt={lightbox.alt} width={1200} height={800}
-                className="object-contain rounded-2xl max-h-[85vh] w-auto mx-auto" />
+              <Image src={lightbox.src} alt={lightbox.alt} width={lightbox.width} height={lightbox.height} sizes="90vw"
+                className="object-contain rounded-2xl max-h-[85vh] w-auto h-auto mx-auto" />
               <p className="text-center text-white/60 text-sm mt-4 capitalize">{lightbox.alt}</p>
             </motion.div>
             <button onClick={() => setLightbox(null)}
