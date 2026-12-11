@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Twitter } from 'lucide-react'
+import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Twitter, ExternalLink } from 'lucide-react'
 import { CONTACT_INFO, DIVISIONS, NAV_ITEMS } from '@/data/site-data'
 
 export default function Footer() {
@@ -66,7 +66,13 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-sm text-neutral-400">
                 <MapPin size={15} className="text-brand-orange mt-0.5 flex-shrink-0" />
-                <span>{CONTACT_INFO.address}</span>
+                <div>
+                  <span>{CONTACT_INFO.address}</span>
+                  <a href={CONTACT_INFO.googleBusinessUrl} target="_blank" rel="noopener noreferrer"
+                    className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-brand-orange hover:text-white transition-colors">
+                    Find us on Google <ExternalLink size={11} />
+                  </a>
+                </div>
               </li>
               {CONTACT_INFO.phone.map((p) => (
                 <li key={p}>

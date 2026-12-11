@@ -185,6 +185,7 @@ export const CONTACT_INFO = {
   phone: ['+234 805 826 0113', '+234 902 370 0155'],
   email: 'info@norexglobal.org',
   emails: ['info@norexglobal.org', 'info@norexglobal.net'],
+  googleBusinessUrl: 'https://share.google/N4wWT1BiOPZiemM2q',
   hours: { weekdays: 'Monday – Friday: 8:00 AM – 9:00 PM', weekends: 'Saturday – Sunday: 9:00 AM – 8:00 PM' },
 };
 

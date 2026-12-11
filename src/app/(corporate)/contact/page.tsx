@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { motion } from 'framer-motion'
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2 } from 'lucide-react'
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, ExternalLink } from 'lucide-react'
 import { CONTACT_INFO } from '@/data/site-data'
 
 const schema = z.object({
@@ -95,10 +95,17 @@ export default function ContactPage() {
                   </div>
                 </div>
               ))}
-              <div className="rounded-2xl overflow-hidden h-52 border border-neutral-200">
-                <iframe src={`https://maps.google.com/maps?q=${encodeURIComponent(CONTACT_INFO.address)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
-                  width="100%" height="100%" style={{ border: 0 }} allowFullScreen loading="lazy"
-                  title="Norex Global Location" referrerPolicy="no-referrer-when-downgrade" />
+              <div className="rounded-2xl overflow-hidden border border-neutral-200 bg-neutral-50">
+                <div className="h-52">
+                  <iframe src={`https://maps.google.com/maps?q=${encodeURIComponent(`NOREX GLOBAL SERVICES LTD, ${CONTACT_INFO.address}`)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+                    width="100%" height="100%" style={{ border: 0 }} allowFullScreen loading="lazy"
+                    title="Norex Global Location" referrerPolicy="no-referrer-when-downgrade" />
+                </div>
+                <a href={CONTACT_INFO.googleBusinessUrl} target="_blank" rel="noopener noreferrer"
+                  className="flex items-center justify-between px-4 py-3 text-xs font-semibold text-brand-blue hover:bg-brand-blue/5 transition-colors border-t border-neutral-200">
+                  <span>View NOREX GLOBAL SERVICES LTD on Google</span>
+                  <ExternalLink size={14} />
+                </a>
               </div>
             </div>
 

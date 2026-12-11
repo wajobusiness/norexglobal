@@ -63,6 +63,7 @@ export interface ContactInfo {
   phone: string[]
   email: string
   emails?: string[]
+  googleBusinessUrl?: string
   hours: {
     weekdays: string
     weekends: string

@@ -27,7 +27,7 @@ export default function CTA() {
               shopping a pleasure — welcoming spaces, helpful staff, and everything you need.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_INFO.address)}`} target="_blank" rel="noopener noreferrer"
+              <a href={CONTACT_INFO.googleBusinessUrl} target="_blank" rel="noopener noreferrer"
                 className="btn-secondary group">
                 <MapPin size={16} />
                 Get Directions

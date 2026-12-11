@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import { Toaster } from 'sonner'
+import { CONTACT_INFO } from '@/data/site-data'
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -71,9 +72,31 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  const businessJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'Norex Global Limited',
+    alternateName: 'NOREX GLOBAL SERVICES LTD',
+    url: process.env.NEXT_PUBLIC_APP_URL || 'https://norexglobal.com',
+    telephone: CONTACT_INFO.phone,
+    email: CONTACT_INFO.email,
+    sameAs: [CONTACT_INFO.googleBusinessUrl],
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Plot No 7171, 3 Road New, Extension, Estate, Lugbe',
+      postalCode: '900127',
+      addressRegion: 'Federal Capital Territory',
+      addressCountry: 'NG',
+    },
+  }
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${plusJakarta.variable} font-sans antialiased bg-white text-neutral-900`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
+        />
         {children}
         <Toaster position="top-right" richColors />
       </body>
