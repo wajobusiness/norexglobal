@@ -71,11 +71,11 @@ export type LoginFormData = z.infer<typeof loginSchema>
 
 // Contact form
 export const contactSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email'),
-  phone: z.string().optional(),
-  subject: z.string().min(3, 'Subject is required'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
+  name: z.string().trim().min(2, 'Name must be at least 2 characters').max(120, 'Name is too long'),
+  email: z.string().trim().email('Please enter a valid email'),
+  phone: z.string().trim().max(30, 'Phone number is too long').optional().or(z.literal('')),
+  subject: z.string().trim().min(3, 'Subject is required').max(150, 'Subject is too long'),
+  message: z.string().trim().min(10, 'Message must be at least 10 characters').max(5000, 'Message is too long'),
 })
 
 export type ContactFormData = z.infer<typeof contactSchema>

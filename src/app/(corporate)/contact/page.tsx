@@ -2,19 +2,11 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
 import { motion } from 'framer-motion'
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, ExternalLink } from 'lucide-react'
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, ExternalLink, AlertCircle } from 'lucide-react'
+import { toast } from 'sonner'
 import { CONTACT_INFO } from '@/data/site-data'
-
-const schema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email'),
-  phone: z.string().optional(),
-  subject: z.string().min(3, 'Subject is required'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
-})
-type FormData = z.infer<typeof schema>
+import { contactSchema, type ContactFormData } from '@/lib/validators'
 
 const INFO_ITEMS = [
   { icon: MapPin, label: 'Visit Us', key: 'address' as const },
@@ -25,15 +17,37 @@ const INFO_ITEMS = [
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
-  const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<FormData>({
-    resolver: zodResolver(schema),
+  const [submitError, setSubmitError] = useState<string | null>(null)
+  const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<ContactFormData>({
+    resolver: zodResolver(contactSchema),
   })
 
-  const onSubmit = async (data: FormData) => {
-    await new Promise((r) => setTimeout(r, 1200))
-    console.log('Contact:', data)
-    setSubmitted(true)
-    reset()
+  const onSubmit = async (data: ContactFormData) => {
+    setSubmitError(null)
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+
+      const result = await response.json().catch(() => null)
+
+      if (!response.ok || !result?.success) {
+        const message = result?.error || 'Unable to send your message. Please try again.'
+        setSubmitError(message)
+        toast.error(message)
+        return
+      }
+
+      toast.success('Your message has been received!')
+      setSubmitted(true)
+      reset()
+    } catch {
+      const message = 'Network error while sending your message. Please check your connection and try again.'
+      setSubmitError(message)
+      toast.error(message)
+    }
   }
 
   const getInfoValue = (key: string) => {
@@ -117,14 +131,20 @@ export default function ContactPage() {
                       <CheckCircle2 className="text-green-600" size={32} />
                     </div>
                     <h3 className="text-2xl font-black text-neutral-900 mb-3">Message Sent!</h3>
-                    <p className="text-neutral-600 mb-6">Our team will get back to you within 24 hours.</p>
-                    <button onClick={() => setSubmitted(false)} className="btn-primary">Send Another</button>
+                    <p className="text-neutral-600 mb-6">Your message has been received. Our team will get back to you within 24 hours.</p>
+                    <button type="button" onClick={() => { setSubmitted(false); setSubmitError(null) }} className="btn-primary">Send Another</button>
                   </motion.div>
                 ) : (
                   <>
                     <h2 className="text-2xl font-black text-neutral-900 mb-2">Send a Message</h2>
                     <p className="text-neutral-600 text-sm mb-8">Fill in the form and we&apos;ll respond shortly.</p>
                     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+                      {submitError && (
+                        <div role="alert" className="flex items-start gap-3 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
+                          <AlertCircle size={18} className="mt-0.5 flex-shrink-0" />
+                          <span>{submitError}</span>
+                        </div>
+                      )}
                       <div className="grid sm:grid-cols-2 gap-5">
                         <div>
                           <label htmlFor="contact-name" className="block text-sm font-semibold text-neutral-700 mb-1.5">Full Name *</label>
@@ -143,7 +163,8 @@ export default function ContactPage() {
                         <div>
                           <label htmlFor="contact-phone" className="block text-sm font-semibold text-neutral-700 mb-1.5">Phone</label>
                           <input id="contact-phone" type="tel" placeholder="+234 805 826 0113" {...register('phone')}
-                            className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-brand-blue text-sm outline-none transition-colors" />
+                            className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors ${errors.phone ? 'border-red-400 bg-red-50' : 'border-neutral-200 focus:border-brand-blue'}`} />
+                          {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone.message}</p>}
                         </div>
                         <div>
                           <label htmlFor="contact-subject" className="block text-sm font-semibold text-neutral-700 mb-1.5">Subject *</label>
