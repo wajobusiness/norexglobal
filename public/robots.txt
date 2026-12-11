@@ -4,4 +4,4 @@ Disallow: /admin/
 Disallow: /api/
 Disallow: /(auth)/
 
-Sitemap: https://norexglobal.com/sitemap.xml
+Sitemap: https://norex-global.com/sitemap.xml

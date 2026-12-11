@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://norexglobal.com'
+  const baseUrl = 'https://norex-global.com'
   const lastModified = new Date()
 
   return [

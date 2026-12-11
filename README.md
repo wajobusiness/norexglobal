@@ -88,11 +88,11 @@ Configure these variables in `.env.local` for local development and in **Vercel 
 ### 1. Application & SEO
 
 ```env
-NEXT_PUBLIC_APP_URL="https://norexglobal.com"
+NEXT_PUBLIC_APP_URL="https://norex-global.com"
 NEXT_PUBLIC_APP_NAME="Norex Global Limited"
 ```
 
-- `NEXT_PUBLIC_APP_URL` is used by `metadataBase` in `src/app/layout.tsx` (defaults to `https://norexglobal.com`). Set this to `http://localhost:3000` locally or your production domain on Vercel.
+- `NEXT_PUBLIC_APP_URL` is used by `metadataBase` in `src/app/layout.tsx` (defaults to `https://norex-global.com`). Set this to `http://localhost:3000` locally or your production domain on Vercel.
 
 ### 2. PostgreSQL Database
 
@@ -116,7 +116,7 @@ GOOGLE_CLIENT_SECRET=""
   ```bash
   openssl rand -base64 32
   ```
-- On Vercel, set `NEXTAUTH_URL` to your production URL (e.g., `https://norexglobal.com`).
+- On Vercel, set `NEXTAUTH_URL` to your production URL (e.g., `https://norex-global.com`).
 - In Google Cloud Console (for Google OAuth), register the authorized redirect URI:
   - Local: `http://localhost:3000/api/auth/callback/google`
   - Production: `https://your-domain.com/api/auth/callback/google`
@@ -150,7 +150,7 @@ FLUTTERWAVE_SECRET_HASH=""
 
 ```env
 RESEND_API_KEY=""
-EMAIL_FROM="Norex Global <noreply@norexglobal.com>"
+EMAIL_FROM="Norex Global <noreply@norex-global.com>"
 ```
 
 - Verify your sending domain in Resend before sending from a custom `EMAIL_FROM` address in production.
@@ -212,7 +212,7 @@ Most website copy, imagery, and branding can be updated without touching layout 
 | **Navigation, Divisions, Stats, Testimonials, Timeline, Contact Info, Gallery, Bank Details, Nigerian States** | `src/data/site-data.ts` | Edit `NAV_ITEMS`, `DIVISIONS`, `STATS`, `WHY_CHOOSE`, `TESTIMONIALS`, `TIMELINE`, `CONTACT_INFO`, `GALLERY_IMAGES`, `HERO_SLIDES`, and `BANK_DETAILS` |
 | **Brand Colors, Typography & Shadows** | `tailwind.config.ts`, `src/app/globals.css`, `src/app/layout.tsx` | Primary colors `brand.blue` (`#0B3B8F`) and `brand.orange` (`#F97316`); font `Plus Jakarta Sans` |
 | **SEO Metadata & OpenGraph** | `src/app/layout.tsx` | Update `title`, `description`, `keywords`, `openGraph`, and `twitter` metadata; add `/public/og-image.jpg` if you want a local OG image |
-| **Sitemap & Robots** | `src/app/sitemap.ts`, `public/robots.txt` | Update the hardcoded `https://norexglobal.com` domain if deploying under a different domain |
+| **Sitemap & Robots** | `src/app/sitemap.ts`, `public/robots.txt` | Update the hardcoded `https://norex-global.com` domain if deploying under a different domain |
 | **Allowed Remote Image Hosts** | `next.config.ts` | Currently allows `res.cloudinary.com`, `images.unsplash.com`, `plus.unsplash.com`, and `lh3.googleusercontent.com` |
 | **Google Map Embed & Contact Form** | `src/app/(corporate)/contact/page.tsx` | Update the Google Maps `iframe` `src` coordinates and wire `onSubmit` to an API route or Resend email handler |
 | **Admin & Account Route Protection** | `src/middleware.ts` | Currently allows all requests through `/admin/:path*` and `/account/:path*`; enforce session/role checks before exposing live admin data |
@@ -239,7 +239,7 @@ Most website copy, imagery, and branding can be updated without touching layout 
 In **Vercel → Project → Settings → Environment Variables**, add every key from [Environment Variables](#environment-variables) for **Production** (and **Preview** if needed):
 
 - `DATABASE_URL`
-- `NEXTAUTH_URL` (your Vercel URL or custom domain, e.g. `https://norexglobal.com`)
+- `NEXTAUTH_URL` (your Vercel URL or custom domain, e.g. `https://norex-global.com`)
 - `NEXTAUTH_SECRET`
 - `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`
 - `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` / `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`
@@ -255,7 +255,7 @@ In **Vercel → Project → Settings → Environment Variables**, add every key 
    ```bash
    npx prisma migrate deploy
    ```
-3. In **Vercel → Project → Settings → Domains**, attach your custom domain (e.g. `norexglobal.com`), then confirm:
+3. In **Vercel → Project → Settings → Domains**, attach your custom domain (e.g. `norex-global.com`), then confirm:
    - `NEXTAUTH_URL` and `NEXT_PUBLIC_APP_URL` match the live HTTPS domain.
    - Google OAuth redirect URIs include `https://your-domain.com/api/auth/callback/google`.
    - Paystack/Flutterwave dashboard webhook URLs point to your live HTTPS endpoints.

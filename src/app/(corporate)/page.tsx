@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     'Norex Global Limited is Nigeria\'s premier diversified retail brand. Shop groceries, kitchen essentials, and lifestyle products across three world-class divisions.',
   alternates: {
-    canonical: 'https://norexglobal.com',
+    canonical: 'https://norex-global.com',
   },
 }
 

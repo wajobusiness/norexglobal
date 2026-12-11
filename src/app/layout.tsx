@@ -12,7 +12,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://norexglobal.com'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://norex-global.com'),
   title: {
     default: 'Norex Global Limited — Premium Retail Experiences',
     template: '%s | Norex Global Limited',
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_NG',
-    url: 'https://norexglobal.com',
+    url: 'https://norex-global.com',
     siteName: 'Norex Global Limited',
     title: 'Norex Global Limited — One Brand. Multiple Retail Experiences.',
     description:
@@ -77,7 +77,7 @@ export default function RootLayout({
     '@type': 'LocalBusiness',
     name: 'Norex Global Limited',
     alternateName: 'NOREX GLOBAL SERVICES LTD',
-    url: process.env.NEXT_PUBLIC_APP_URL || 'https://norexglobal.com',
+    url: process.env.NEXT_PUBLIC_APP_URL || 'https://norex-global.com',
     telephone: CONTACT_INFO.phone,
     email: CONTACT_INFO.email,
     sameAs: [CONTACT_INFO.googleBusinessUrl],

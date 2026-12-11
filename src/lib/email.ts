@@ -20,7 +20,7 @@ function sanitizeHeaderValue(value: string): string {
 }
 
 function resolveFromAddress(): string {
-  const configured = (process.env.EMAIL_FROM || 'noreply@norexglobal.com').trim()
+  const configured = (process.env.EMAIL_FROM || 'noreply@norex-global.com').trim()
   if (configured.includes('<') && configured.includes('>')) {
     return configured
   }
