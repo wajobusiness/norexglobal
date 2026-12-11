@@ -5,6 +5,7 @@ import { motion } from 'framer-motion' // Will be used in client component
 import { CheckCircle2, ArrowRight } from 'lucide-react'
 import { TIMELINE, WHY_CHOOSE } from '@/data/site-data'
 import TimelineSection from '@/components/corporate/TimelineSection'
+import TeamSection from '@/components/corporate/TeamSection'
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -108,6 +109,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Meet Our Team */}
+      <TeamSection />
     </>
   )
 }

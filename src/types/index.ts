@@ -70,6 +70,14 @@ export interface ContactInfo {
   }
 }
 
+export interface TeamMember {
+  id: string
+  name: string
+  position: string
+  image: string
+  phone?: string
+}
+
 // Product types
 export interface ProductCategory {
   id: string

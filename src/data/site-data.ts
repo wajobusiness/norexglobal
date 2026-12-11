@@ -6,6 +6,7 @@ import type {
   TimelineItem,
   ContactInfo,
   NavItem,
+  TeamMember,
 } from '@/types'
 
 export const NAV_ITEMS: NavItem[] = [
@@ -214,3 +215,20 @@ export const HERO_SLIDES = [
 ];
 export const NIGERIAN_STATES = ['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT - Abuja','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara'];
 export const BANK_DETAILS = { bankName: 'Zenith Bank PLC', accountName: 'Norex Global Limited', accountNumber: '1234567890', sortCode: '057' };
+
+export const TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: 'ukpebor-kelcity',
+    name: 'Ukpebor Kelcity',
+    position: 'Sales Manager',
+    image: '/images/team/ukpebor-kelcity.jpg',
+    phone: '',
+  },
+  {
+    id: 'courage-kelcity-omozusi',
+    name: 'Courage Kelcity Omozusi',
+    position: 'Human Resources (HR)',
+    image: '/images/team/courage-kelcity-omozusi.jpg',
+    phone: '',
+  },
+];
