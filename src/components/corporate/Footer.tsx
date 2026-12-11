@@ -70,16 +70,18 @@ export default function Footer() {
               </li>
               {CONTACT_INFO.phone.map((p) => (
                 <li key={p}>
-                  <a href={`tel:${p.replace(/\\s/g,'')}`} className="flex items-center gap-3 text-sm text-neutral-400 hover:text-white transition-colors">
+                  <a href={`tel:${p.replace(/\s+/g, '')}`} className="flex items-center gap-3 text-sm text-neutral-400 hover:text-white transition-colors">
                     <Phone size={15} className="text-brand-orange flex-shrink-0" />{p}
                   </a>
                 </li>
               ))}
-              <li>
-                <a href={`mailto:${CONTACT_INFO.email}`} className="flex items-center gap-3 text-sm text-neutral-400 hover:text-white transition-colors">
-                  <Mail size={15} className="text-brand-orange flex-shrink-0" />{CONTACT_INFO.email}
-                </a>
-              </li>
+              {(CONTACT_INFO.emails ?? [CONTACT_INFO.email]).map((em) => (
+                <li key={em}>
+                  <a href={`mailto:${em}`} className="flex items-center gap-3 text-sm text-neutral-400 hover:text-white transition-colors">
+                    <Mail size={15} className="text-brand-orange flex-shrink-0" />{em}
+                  </a>
+                </li>
+              ))}
               <li className="flex items-start gap-3 text-sm text-neutral-400">
                 <Clock size={15} className="text-brand-orange mt-0.5 flex-shrink-0" />
                 <div>

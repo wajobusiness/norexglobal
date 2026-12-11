@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { MapPin, ArrowRight, Phone } from 'lucide-react'
+import { CONTACT_INFO } from '@/data/site-data'
 
 export default function CTA() {
   return (
@@ -26,7 +27,7 @@ export default function CTA() {
               shopping a pleasure — welcoming spaces, helpful staff, and everything you need.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_INFO.address)}`} target="_blank" rel="noopener noreferrer"
                 className="btn-secondary group">
                 <MapPin size={16} />
                 Get Directions
@@ -46,8 +47,7 @@ export default function CTA() {
               <div className="w-px h-12 bg-white/20" />
               <div className="text-white">
                 <p className="text-sm text-white/60 mb-0.5">Our Address</p>
-                <p className="font-semibold text-sm">15 Commerce Boulevard,</p>
-                <p className="font-semibold text-sm">Lekki Phase 1, Lagos</p>
+                <p className="font-semibold text-sm max-w-xs">{CONTACT_INFO.address}</p>
               </div>
             </div>
           </motion.div>

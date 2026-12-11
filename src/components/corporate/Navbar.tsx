@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ShoppingBag, ChevronDown, Phone } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { NAV_ITEMS } from '@/data/site-data'
+import { NAV_ITEMS, CONTACT_INFO } from '@/data/site-data'
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -38,9 +38,16 @@ export default function Navbar() {
       <div className="bg-brand-blue text-white text-xs py-2 hidden md:block" aria-hidden="true">
         <div className="section-container flex items-center justify-between">
           <span className="opacity-80">Nigeria&apos;s Premium Retail Destination</span>
-          <a href="tel:+2348012345678" className="flex items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
-            <Phone size={11} /> +234 801 234 5678
-          </a>
+          <div className="flex items-center gap-3">
+            {CONTACT_INFO.phone.map((p, idx) => (
+              <span key={p} className="flex items-center gap-3">
+                {idx > 0 && <span className="opacity-40">/</span>}
+                <a href={`tel:${p.replace(/\s+/g, '')}`} className="flex items-center gap-1.5 opacity-80 hover:opacity-100 transition-opacity">
+                  {idx === 0 && <Phone size={11} />} {p}
+                </a>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
       <header className={cn('fixed left-0 right-0 z-50 transition-all duration-500',

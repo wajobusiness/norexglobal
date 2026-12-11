@@ -181,9 +181,10 @@ export const TIMELINE = [
 ];
 
 export const CONTACT_INFO = {
-  address: '15 Commerce Boulevard, Lekki Phase 1, Lagos, Nigeria',
-  phone: ['+234 801 234 5678', '+234 802 345 6789'],
-  email: 'hello@norexglobal.com',
+  address: 'Plot No 7171, 3 Road New, Extension, Estate, Lugbe 900127, Federal Capital Territory',
+  phone: ['+234 805 826 0113', '+234 902 370 0155'],
+  email: 'info@norexglobal.org',
+  emails: ['info@norexglobal.org', 'info@norexglobal.net'],
   hours: { weekdays: 'Monday – Friday: 8:00 AM – 9:00 PM', weekends: 'Saturday – Sunday: 9:00 AM – 8:00 PM' },
 };
 

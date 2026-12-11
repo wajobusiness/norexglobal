@@ -17,10 +17,10 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>
 
 const INFO_ITEMS = [
-  { icon: MapPin, label: 'Visit Us', key: 'address' as const, href: undefined },
-  { icon: Phone, label: 'Call Us', key: 'phone' as const, href: 'tel:+2348012345678' },
-  { icon: Mail, label: 'Email Us', key: 'email' as const, href: 'mailto:hello@norexglobal.com' },
-  { icon: Clock, label: 'Opening Hours', key: 'hours' as const, href: undefined },
+  { icon: MapPin, label: 'Visit Us', key: 'address' as const },
+  { icon: Phone, label: 'Call Us', key: 'phone' as const },
+  { icon: Mail, label: 'Email Us', key: 'email' as const },
+  { icon: Clock, label: 'Opening Hours', key: 'hours' as const },
 ]
 
 export default function ContactPage() {
@@ -74,8 +74,21 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-xs font-bold text-neutral-500 uppercase tracking-wider mb-1">{item.label}</p>
-                    {item.href ? (
-                      <a href={item.href} className="text-sm font-medium text-neutral-800 hover:text-brand-blue transition-colors">{getInfoValue(item.key)}</a>
+                    {item.key === 'phone' ? (
+                      <div className="flex flex-wrap gap-x-2 gap-y-1 text-sm font-medium text-neutral-800">
+                        {CONTACT_INFO.phone.map((p, idx) => (
+                          <span key={p} className="inline-flex items-center gap-2">
+                            {idx > 0 && <span className="text-neutral-300">/</span>}
+                            <a href={`tel:${p.replace(/\s+/g, '')}`} className="hover:text-brand-blue transition-colors">{p}</a>
+                          </span>
+                        ))}
+                      </div>
+                    ) : item.key === 'email' ? (
+                      <div className="flex flex-col gap-1 text-sm font-medium text-neutral-800">
+                        {(CONTACT_INFO.emails ?? [CONTACT_INFO.email]).map((em) => (
+                          <a key={em} href={`mailto:${em}`} className="hover:text-brand-blue transition-colors">{em}</a>
+                        ))}
+                      </div>
                     ) : (
                       <p className="text-sm font-medium text-neutral-800 whitespace-pre-line">{getInfoValue(item.key)}</p>
                     )}
@@ -83,7 +96,7 @@ export default function ContactPage() {
                 </div>
               ))}
               <div className="rounded-2xl overflow-hidden h-52 border border-neutral-200">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3964.726!2d3.4698!3d6.4344!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sng!4v1"
+                <iframe src={`https://maps.google.com/maps?q=${encodeURIComponent(CONTACT_INFO.address)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
                   width="100%" height="100%" style={{ border: 0 }} allowFullScreen loading="lazy"
                   title="Norex Global Location" referrerPolicy="no-referrer-when-downgrade" />
               </div>
@@ -122,7 +135,7 @@ export default function ContactPage() {
                       <div className="grid sm:grid-cols-2 gap-5">
                         <div>
                           <label htmlFor="contact-phone" className="block text-sm font-semibold text-neutral-700 mb-1.5">Phone</label>
-                          <input id="contact-phone" type="tel" placeholder="+234 801 234 5678" {...register('phone')}
+                          <input id="contact-phone" type="tel" placeholder="+234 805 826 0113" {...register('phone')}
                             className="w-full px-4 py-3 rounded-xl border border-neutral-200 focus:border-brand-blue text-sm outline-none transition-colors" />
                         </div>
                         <div>

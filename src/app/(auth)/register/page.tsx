@@ -67,7 +67,7 @@ export default function RegisterPage() {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
             <Field id="reg-name" label="Full Name" placeholder="Your full name" reg={register('name')} error={errors.name?.message} Icon={User} />
             <Field id="reg-email" label="Email Address" type="email" placeholder="your@email.com" reg={register('email')} error={errors.email?.message} Icon={Mail} />
-            <Field id="reg-phone" label="Phone Number" type="tel" placeholder="+234 801 234 5678" reg={register('phone')} error={errors.phone?.message} Icon={Phone} />
+            <Field id="reg-phone" label="Phone Number" type="tel" placeholder="+234 805 826 0113" reg={register('phone')} error={errors.phone?.message} Icon={Phone} />
             <Field
               id="reg-password" label="Password" type={showPassword ? 'text' : 'password'} placeholder="Min. 8 characters"
               reg={register('password')} error={errors.password?.message} Icon={Lock}

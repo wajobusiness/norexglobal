@@ -62,6 +62,7 @@ export interface ContactInfo {
   address: string
   phone: string[]
   email: string
+  emails?: string[]
   hours: {
     weekdays: string
     weekends: string
