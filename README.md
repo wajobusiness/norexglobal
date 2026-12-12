@@ -150,7 +150,7 @@ FLUTTERWAVE_SECRET_HASH=""
 
 ```env
 RESEND_API_KEY=""
-EMAIL_FROM="Norex Global <noreply@norex-global.com>"
+EMAIL_FROM="Norex Global Limited <noreply@mail.norex-global.com>"
 ```
 
 - Verify your sending domain in Resend before sending from a custom `EMAIL_FROM` address in production.
